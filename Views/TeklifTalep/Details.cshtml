@@ -1,0 +1,196 @@
+@model LogAI.Models.TeklifTalep
+
+@{
+    ViewData["Title"] = "Talep Detayı";
+}
+
+<div class="container mt-5 pt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-lg" style="background-color: var(--card-bg); color: var(--text-color);">
+                <div class="card-header text-center py-4" style="background-color: rgba(255, 255, 255, 0.05); border-bottom: 1px solid var(--border-color);">
+                    <h4 class="mb-0 text-white fw-bold">Talep Detayı #@Model.Id</h4>
+                </div>
+                <div class="card-body p-5">
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">@Html.DisplayNameFor(model => model.CikisSehri)</p>
+                            <h5 class="fw-semibold">@Html.DisplayFor(model => model.CikisSehri)</h5>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">@Html.DisplayNameFor(model => model.VarisSehri)</p>
+                            <h5 class="fw-semibold">@Html.DisplayFor(model => model.VarisSehri)</h5>
+                        </div>
+                    </div>
+                    
+                    <hr style="border-color: var(--border-color);" />
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">Ürün Türü</p>
+                            <h5 class="fw-semibold">@(string.IsNullOrEmpty(Model.UrunTuru) ? "-" : Model.UrunTuru)</h5>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">Gönderi Türü</p>
+                            <h5 class="fw-semibold">@(string.IsNullOrEmpty(Model.GonderiTuru) ? "-" : Model.GonderiTuru)</h5>
+                        </div>
+                    </div>
+
+                    <hr style="border-color: var(--border-color);" />
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">Miktar ve Birim</p>
+                            <h5 class="fw-semibold">@Html.DisplayFor(model => model.Miktar) @(string.IsNullOrEmpty(Model.AgirlikBirimi) ? "" : Model.AgirlikBirimi)</h5>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">Hacim</p>
+                            <h5 class="fw-semibold">@(string.IsNullOrEmpty(Model.Hacim) ? "Belirtilmedi" : Model.Hacim)</h5>
+                        </div>
+                    </div>
+
+                    <hr style="border-color: var(--border-color);" />
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">@Html.DisplayNameFor(model => model.AdSoyad)</p>
+                            <h5 class="fw-semibold">@Html.DisplayFor(model => model.AdSoyad)</h5>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">@Html.DisplayNameFor(model => model.Telefon)</p>
+                            <h5 class="fw-semibold">@Html.DisplayFor(model => model.Telefon)</h5>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">@Html.DisplayNameFor(model => model.Email)</p>
+                            <h5 class="fw-semibold">@Html.DisplayFor(model => model.Email)</h5>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">@Html.DisplayNameFor(model => model.OlusturulmaTarihi)</p>
+                            <h5 class="fw-semibold">@Html.DisplayFor(model => model.OlusturulmaTarihi)</h5>
+                        </div>
+                    </div>
+
+                    <hr style="border-color: var(--border-color);" />
+
+                    <div class="row mb-4">
+                        <div class="col-md-12 d-flex justify-content-between align-items-center">
+                            <h5 class="fw-bold mb-0">Tahmini Fiyat Hesaplama</h5>
+                            <button id="btnSmartEstimate" class="btn btn-warning fw-bold text-dark" style="border-radius: 8px;">
+                                <i class="bi bi-magic"></i> Akıllı Tahmin
+                            </button>
+                        </div>
+                        <div class="col-md-12 mt-3" id="estimateResultContainer" style="display: none;">
+                            <div class="alert alert-info d-flex align-items-center" role="alert">
+                                <i class="bi bi-info-circle-fill me-2 fs-4"></i>
+                                <div>
+                                    <h4 class="alert-heading mb-1 fw-bold">Tahmini Fiyat</h4>
+                                    <p class="mb-0 fs-5" id="estimateResultText">Hesaplanıyor...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr style="border-color: var(--border-color);" />
+
+                    <div class="row mb-4 align-items-center">
+                        <div class="col-md-12">
+                            <p class="text-muted small mb-2">Talep Durumu</p>
+                            <form asp-action="UpdateStatus" method="post" class="d-flex flex-column gap-3">
+                                <input type="hidden" name="id" value="@Model.Id" />
+                                <div>
+                                    <select name="status" class="form-select form-select-lg w-auto fw-bold" 
+                                            style="background-color: rgba(255,255,255,0.05); color: #4da3ff; border: 1px solid #4da3ff; cursor: pointer;">
+                                        @if(Model.TalepDurumu == "Bekliyor") { <option value="@SharedLocalizer["StatusWaiting"]" style="color: black;" selected>@SharedLocalizer["StatusWaiting"]</option> } else { <option value="@SharedLocalizer["StatusWaiting"]" style="color: black;">@SharedLocalizer["StatusWaiting"]</option> }
+                                        @if(Model.TalepDurumu == "İşleme Alındı") { <option value="İşleme Alındı" style="color: black;" selected>İşleme Alındı</option> } else { <option value="İşleme Alındı" style="color: black;">İşleme Alındı</option> }
+                                        @if(Model.TalepDurumu == "Sonuçlandı") { <option value="Sonuçlandı" style="color: black;" selected>Sonuçlandı</option> } else { <option value="Sonuçlandı" style="color: black;">Sonuçlandı</option> }
+                                    </select>
+                                </div>
+                                @if(!string.IsNullOrEmpty(Model.IslemeAlanAdminAdSoyad))
+                                {
+                                    <div class="alert alert-info py-2 px-3 mt-2 mb-0" style="font-size: 0.9rem;">
+                                        <i class="bi bi-person-fill me-1"></i> Bu talep <strong>@Model.IslemeAlanAdminAdSoyad</strong> tarafından işleme alındı.
+                                    </div>
+                                }
+                                @if(!string.IsNullOrEmpty(Model.SonuclayanAdminAdSoyad))
+                                {
+                                    <div class="alert alert-success py-2 px-3 mt-2 mb-0" style="font-size: 0.9rem;">
+                                        <i class="bi bi-check-circle-fill me-1"></i> Bu talep <strong>@Model.SonuclayanAdminAdSoyad</strong> tarafından sonuçlandırıldı.
+                                    </div>
+                                }
+                                <div class="w-100 mt-3">
+                                    <label class="text-muted small mb-1">Kullanıcıya Firma Öner (İsteğe Bağlı):</label>
+                                    <select name="onerilenFirmaEmail" class="form-select form-select-lg" style="background-color: rgba(255,255,255,0.05); color: var(--text-color); border: 1px solid var(--border-color);">
+                                        <option value="">-- Firma Seçin --</option>
+                                        @if(ViewBag.Firmalar != null)
+                                        {
+                                            foreach(var firma in ViewBag.Firmalar)
+                                            {
+                                                if (Model.OnerilenFirmaEmail == firma.Email)
+                                                {
+                                                    <option value="@firma.Email" selected>@firma.AdSoyad (@firma.Email)</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@firma.Email">@firma.AdSoyad (@firma.Email)</option>
+                                                }
+                                            }
+                                        }
+                                    </select>
+                                </div>
+                                <div class="w-100 mt-3">
+                                    <label class="text-muted small mb-1">Kullanıcıya Gönderilecek Mesaj (Özellikle sonuçlandıysa):</label>
+                                    <textarea name="adminCevabi" class="form-control" rows="3" style="background-color: rgba(255,255,255,0.05); color: var(--text-color); border: 1px solid var(--border-color);">@Model.AdminCevabi</textarea>
+                                </div>
+                                <div>
+                                    <button type="submit" class="btn btn-outline-primary px-4 py-2" style="border-radius: 8px;">Güncelle</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 text-center">
+                        <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2" style="border-radius: 8px;">Listeye Dön</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('btnSmartEstimate').addEventListener('click', function () {
+            const btn = this;
+            const container = document.getElementById('estimateResultContainer');
+            const resultText = document.getElementById('estimateResultText');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Hesaplanıyor...';
+            container.style.display = 'block';
+            resultText.innerText = 'Yapay zeka rotayı inceliyor ve fiyatı hesaplıyor...';
+
+            fetch('@Url.Action("SmartEstimate", "TeklifTalep", new { id = Model.Id })')
+                .then(response => response.json())
+                .then(data => {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="bi bi-magic"></i> Akıllı Tahmin';
+                    
+                    if (data.success) {
+                        resultText.innerHTML = `<strong>💰 ${data.fiyat.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL</strong>`;
+                    } else {
+                        resultText.innerText = 'Hesaplama sırasında bir hata oluştu.';
+                    }
+                })
+                .catch(error => {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="bi bi-magic"></i> Akıllı Tahmin';
+                    resultText.innerText = 'Sistemsel bir hata oluştu.';
+                    console.error('Error:', error);
+                });
+        });
+    </script>
+}

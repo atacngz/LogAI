@@ -1,0 +1,88 @@
+@{
+    ViewData["Title"] = "Aylık Ciro";
+}
+
+<style>
+    .logai-text {
+        color: #D8CE9A !important;
+    }
+
+    .logai-border {
+        border-color: #D8CE9A !important;
+    }
+</style>
+
+<div class="container pb-5" style="margin-top: 150px;">
+
+    <div class="d-flex align-items-center mb-4">
+        <a href="@Url.Action("Index", "Dashboard")" class="btn btn-outline-light me-3" style="border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-color: #D8CE9A; color: #D8CE9A;">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+        <h1 class="logai-text fs-2 fw-semibold mb-0">Aylık Ciro Grafiği</h1>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-10 offset-md-1">
+            <div class="card bg-dark logai-border shadow-lg" style="border-radius: 12px; border-width: 1px; background-color: rgba(0, 0, 0, 0.2) !important;">
+                <div class="card-body">
+                    <h5 class="card-title text-center logai-text mb-3">Aylara Göre Gelen Lojistik Talepleri (Tahmini Ciro: ₺@ViewBag.TahminiCiro)</h5>
+                    <canvas id="taleplerChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var ctx = document.getElementById('taleplerChart').getContext('2d');
+            var chartLabels = @Html.Raw(ViewBag.ChartLabels);
+            var chartData = @Html.Raw(ViewBag.ChartData);
+
+            var taleplerChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: chartLabels,
+                    datasets: [{
+                        label: 'Talep Sayısı',
+                        data: chartData,
+                        backgroundColor: 'rgba(216, 206, 154, 0.5)',
+                        borderColor: 'rgba(216, 206, 154, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: '#D8CE9A',
+                                stepSize: 1
+                            },
+                            grid: {
+                                color: 'rgba(216, 206, 154, 0.1)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#D8CE9A'
+                            },
+                            grid: {
+                                color: 'rgba(216, 206, 154, 0.1)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#D8CE9A'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+}

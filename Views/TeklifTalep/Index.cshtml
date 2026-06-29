@@ -1,0 +1,168 @@
+@model IEnumerable<LogAI.Models.TeklifTalep>
+
+@{
+    ViewData["Title"] = "Gelen Talepler";
+}
+
+<style>
+    
+    .logai-text {
+        color: #D8CE9A !important;
+    }
+
+    
+    .logai-border {
+        border-color: #D8CE9A !important;
+    }
+
+    .table thead th {
+        color: #D8CE9A !important;
+        border-bottom-width: 2px !important;
+    }
+
+    
+    .table-bordered {
+        border-color: #D8CE9A !important;
+    }
+
+    
+    .btn-logai {
+        color: #D8CE9A;
+        border-color: #D8CE9A;
+    }
+
+        .btn-logai:hover {
+            background-color: #D8CE9A;
+            color: #0b1120; 
+        }
+</style>
+
+<div class="container pb-5" style="margin-top: 150px;">
+
+    <div class="d-flex align-items-center mb-4">
+        <a href="@Url.Action("Index", "Dashboard")" class="btn btn-outline-light me-3" style="border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-color: #D8CE9A; color: #D8CE9A;">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+        <h1 class="logai-text mb-0 fs-2 fw-semibold">Gelen Talepler @(ViewBag.CurrentStatus != null ? $" ({ViewBag.CurrentStatus})" : "")</h1>
+    </div>
+
+    <div class="d-flex justify-content-end align-items-center mb-4">
+        <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-success" onclick="exportExcel()"><i class="fa fa-file-excel"></i> Excel'e Aktar</button>
+            <button class="btn btn-sm btn-outline-danger" onclick="exportPDF()"><i class="fa fa-file-pdf"></i> PDF Oluştur</button>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table id="taleplerTablosu" class="table table-bordered table-dark table-hover logai-border shadow-lg" style="border-radius: 12px; overflow: hidden; background-color: transparent !important; border-width: 1px;">
+
+            <thead class="text-nowrap" style="background-color: rgba(216, 206, 154, 0.08); border-bottom-width: 0px !important;">
+                <tr class="logai-border">
+                    <th class="logai-text">
+                        @Html.DisplayNameFor(model => model.CikisSehri)
+                    </th>
+                    <th class="logai-text">
+                        @Html.DisplayNameFor(model => model.VarisSehri)
+                    </th>
+                    <th class="logai-text">
+                        Ürün Türü
+                    </th>
+                    <th class="logai-text">
+                        Gönderi Türü
+                    </th>
+                    <th class="logai-text">
+                        @Html.DisplayNameFor(model => model.Miktar)
+                    </th>
+                    <th class="logai-text">
+                        @Html.DisplayNameFor(model => model.SistemFiyati)
+                    </th>
+                    <th class="logai-text">
+                        @Html.DisplayNameFor(model => model.AdSoyad)
+                    </th>
+                    <th class="logai-text">
+                        @Html.DisplayNameFor(model => model.Telefon)
+                    </th>
+                    <th class="logai-text">
+                        @Html.DisplayNameFor(model => model.Email)
+                    </th>
+                    <th class="logai-text">
+                        @Html.DisplayNameFor(model => model.TalepDurumu)
+                    </th>
+                    <th class="logai-text">
+                        @Html.DisplayNameFor(model => model.OlusturulmaTarihi)
+                    </th>
+                    <th class="logai-text text-center">İşlemler</th>
+                </tr>
+            </thead>
+
+            <tbody class="align-middle text-nowrap">
+                @foreach (var item in Model)
+                {
+                    <tr class="logai-border">
+                        <td class="logai-text">
+                            @Html.DisplayFor(modelItem => item.CikisSehri)
+                        </td>
+                        <td class="logai-text">
+                            @Html.DisplayFor(modelItem => item.VarisSehri)
+                        </td>
+                        <td class="logai-text">
+                            @(string.IsNullOrEmpty(item.UrunTuru) ? "-" : item.UrunTuru)
+                        </td>
+                        <td class="logai-text">
+                            @(string.IsNullOrEmpty(item.GonderiTuru) ? "-" : item.GonderiTuru)
+                        </td>
+                        <td class="logai-text">
+                            @Html.DisplayFor(modelItem => item.Miktar) @(string.IsNullOrEmpty(item.AgirlikBirimi) ? "" : item.AgirlikBirimi)
+                        </td>
+                        <td class="logai-text text-warning">
+                            @(item.SistemFiyati?.ToString("N2") ?? "-") TL
+                        </td>
+                        <td class="logai-text">
+                            @Html.DisplayFor(modelItem => item.AdSoyad)
+                        </td>
+                        <td class="logai-text">
+                            @Html.DisplayFor(modelItem => item.Telefon)
+                        </td>
+                        <td class="logai-text">
+                            @Html.DisplayFor(modelItem => item.Email)
+                        </td>
+                        <td class="logai-text">
+                            @Html.DisplayFor(modelItem => item.TalepDurumu)
+                        </td>
+                        <td class="logai-text">
+                            @Html.DisplayFor(modelItem => item.OlusturulmaTarihi)
+                        </td>
+                        <td class="text-center text-nowrap">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-logai ms-1" style="transition: all 0.3s ease;">@SharedLocalizer["Details"]</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger ms-1" style="transition: all 0.3s ease;">@SharedLocalizer["Delete"]</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        function exportExcel() {
+            var table = document.getElementById("taleplerTablosu");
+            var wb = XLSX.utils.table_to_book(table, { sheet: "Talepler" });
+            XLSX.writeFile(wb, "GelenTalepler.xlsx");
+        }
+        function exportPDF() {
+            var element = document.getElementById("taleplerTablosu");
+            var opt = {
+                margin:       0.5,
+                filename:     'GelenTalepler.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2 },
+                jsPDF:        { unit: 'in', format: 'a4', orientation: 'landscape' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+}

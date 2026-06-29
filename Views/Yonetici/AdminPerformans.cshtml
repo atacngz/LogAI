@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Admin Performansları";
+}
+
+<div class="container mt-5 pt-5 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold" style="color: #D8CE9A;">Admin Performansları</h2>
+        <a href="@Url.Action("Index", "Yonetici")" class="btn btn-outline-secondary">Kullanıcı Listesine Dön</a>
+    </div>
+
+    <div class="card shadow-lg border-0 rounded-lg" style="background-color: var(--card-bg); color: var(--text-color);">
+        <div class="card-body p-4">
+            
+            <div class="table-responsive">
+                <table class="table table-hover table-borderless align-middle" style="color: var(--text-color);">
+                    <thead style="border-bottom: 1px solid var(--border-color);">
+                        <tr>
+                            <th>Ad Soyad</th>
+                            <th>Email</th>
+                            <th>Rol</th>
+                            <th class="text-center">İşleme Aldığı Talep Sayısı</th>
+                            <th class="text-center">Sonuçlandırdığı Talep Sayısı</th>
+                            <th class="text-center">Toplam İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in ViewBag.PerformansListesi)
+                        {
+                            <tr>
+                                <td class="fw-bold">@item.AdSoyad</td>
+                                <td>@item.Email</td>
+                                <td>
+                                    <span class="badge @(item.Rol == "Yonetici" ? "bg-warning text-dark" : "bg-danger")">
+                                        @item.Rol
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge bg-info text-dark fs-6">@item.IslemeAlinanSayisi</span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge bg-success fs-6">@item.SonuclananSayisi</span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge bg-primary fs-6">@(item.IslemeAlinanSayisi + item.SonuclananSayisi)</span>
+                                </td>
+                            </tr>
+                        }
+                        
+                        @if (ViewBag.PerformansListesi == null || ViewBag.PerformansListesi.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center py-4 text-muted">Sistemde hiç Admin bulunamadı.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            
+        </div>
+    </div>
+</div>

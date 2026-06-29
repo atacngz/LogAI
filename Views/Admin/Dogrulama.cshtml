@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "E-Posta Doğrulama";
+}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-lg mt-5">
+                <div class="card-header bg-warning text-dark text-center py-3">
+                    <h4 class="font-weight-light my-2">✉️ E-Posta Doğrulaması</h4>
+                </div>
+                <div class="card-body p-4">
+                    <p class="text-center text-muted">
+                        <b>@ViewBag.Email</b> adresine 6 haneli bir doğrulama kodu gönderdik. Lütfen spam kutunuzu da kontrol edin.
+                    </p>
+
+                    @if (ViewBag.Hata != null)
+                    {
+                        <div class="alert alert-danger text-center shadow-sm">@ViewBag.Hata</div>
+                    }
+
+                    <form asp-controller="Admin" asp-action="Dogrulama" method="post">
+                        <div class="form-floating mb-4">
+                            <input type="text" name="dogrulamaKodu" class="form-control text-center fs-4 letter-spacing-2" id="inputKod" placeholder="123456" maxlength="6" required />
+                            <label for="inputKod">6 Haneli Doğrulama Kodu</label>
+                        </div>
+                        <div class="d-grid gap-2 mb-0">
+                            <button class="btn btn-warning btn-lg fw-bold" type="submit">Hesabımı Doğrula</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .letter-spacing-2 {
+        letter-spacing: 0.5rem;
+    }
+</style>

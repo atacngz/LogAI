@@ -1,0 +1,243 @@
+@using Microsoft.AspNetCore.Localization
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var currentCulture = requestCulture?.RequestCulture.UICulture.Name ?? "tr";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - LogAI</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/LogAI.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+</head>
+<body>
+    <header style="position: sticky; width: 100%; top: 0; z-index: 1030; background-color: var(--bg-color); transition: background-color 0.3s ease; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom mb-3" style="border: none !important;">
+
+            <div class="container-fluid position-static">
+
+                <a class="navbar-brand fw-bold fs-1 d-flex align-items-center" asp-area="" style="color: #D8CE9A; position: relative; padding: 0;" asp-controller="Home" asp-action="Index">
+
+                    <img src="~/images/Logo3.png" alt="LogAI Logo"
+                         style="height: 120px; width: auto; position: absolute; left: -50px; top: -3px; z-index: 1;" />
+
+                    <span style="margin-left: 100px; margin-top: 15px; position: relative; z-index: 2;">LogAI</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex w-100">
+
+                    <ul class="navbar-nav me-auto"></ul>
+                    @{
+                        var activeController = ViewContext.RouteData.Values["controller"]?.ToString();
+                        var activeAction = ViewContext.RouteData.Values["action"]?.ToString();
+                    }
+
+                    <style>
+                        .active-logai {
+                            text-decoration: underline !important;
+                            text-decoration-color: #D8CE9A !important;
+                            text-decoration-thickness: 3px !important;
+                            text-underline-offset: 8px !important; 
+                        }
+
+                        .nav-link:hover {
+                            text-decoration: underline !important;
+                            text-decoration-color: rgba(216, 206, 154, 0.4) !important;
+                            text-decoration-thickness: 3px !important;
+                            text-underline-offset: 8px !important;
+                        }
+                    </style>
+
+                    <ul class="navbar-nav position-absolute top-50 start-50 translate-middle text-nowrap d-flex flex-row">
+
+                        @if (User.Identity!.IsAuthenticated && User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link fs-5 mx-5 fw-semibold @(activeController == "Dashboard" ? "active-logai" : "")" asp-area="" style="color: var(--navbar-text);" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                            </li>
+                        }
+                        else if (User.Identity!.IsAuthenticated && User.IsInRole("Firma"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link fs-5 mx-5 fw-semibold @(activeController == "Firma" ? "active-logai" : "")" asp-area="" style="color: var(--navbar-text);" asp-controller="Firma" asp-action="Index">Firma Paneli</a>
+                            </li>
+                        }
+                        else if (User.Identity!.IsAuthenticated && User.IsInRole("Yonetici"))
+                        {
+                            <!-- Yönetici panelinde üst menüler görünmeyecek -->
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link fs-5 mx-5 fw-semibold @(activeController == "Home" && activeAction == "Index" ? "active-logai" : "")" asp-area="" style="color: var(--navbar-text);" asp-controller="Home" asp-action="Index">@SharedLocalizer["Home"]</a>
+                            </li>
+
+                            @if (User.Identity!.IsAuthenticated)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link fs-5 mx-5 fw-semibold @(activeController == "TeklifAl" ? "active-logai" : "")" asp-area="" style="color: var(--navbar-text);" asp-controller="TeklifAl" asp-action="Index">@SharedLocalizer["GetQuote"]</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link fs-5 mx-5 fw-semibold @(activeController == "MusteriTalep" ? "active-logai" : "")" asp-area="" style="color: var(--navbar-text);" asp-controller="MusteriTalep" asp-action="GonderilenTalepler">@SharedLocalizer["SentRequests"]</a>
+                                </li>
+                            }
+
+                            <li class="nav-item">
+                                <a class="nav-link fs-5 mx-5 fw-semibold @(activeController == "Home" && activeAction == "Hakkimizda" ? "active-logai" : "")" asp-area="" style="color: var(--navbar-text);" asp-controller="Home" asp-action="Hakkimizda">@SharedLocalizer["AboutUs"]</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link fs-5 mx-5 fw-semibold @(activeController == "Home" && activeAction == "Iletisim" ? "active-logai" : "")" asp-area="" style="color: var(--navbar-text);" asp-controller="Home" asp-action="Iletisim">@SharedLocalizer["Contact"]</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav ms-auto justify-content-end align-items-center">
+                        @if (User.Identity!.IsAuthenticated)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-dark d-flex align-items-center" href="#" id="profilMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <div class="bg-primary text-white rounded-circle d-flex justify-content-center align-items-center me-1 shadow-sm" style="width: 32px; height: 32px; font-weight: bold; font-size: 1.1rem;">
+                                        @User.Identity.Name?.Substring(0, 1).ToUpper()
+                                    </div>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 mt-2" aria-labelledby="profilMenu">
+                                    <li><a class="dropdown-item py-2" asp-controller="Profil" asp-action="Index">👤 @SharedLocalizer["MyAccount"]</a></li>
+                                    <li><a class="dropdown-item py-2" asp-controller="MusteriTalep" asp-action="GelenMesajlar">📩 @SharedLocalizer["ReceivedRequests"]</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger py-2" asp-controller="Admin" asp-action="Cikis">🚪 @SharedLocalizer["Logout"]</a></li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item me-2">
+                                <a class="btn btn-sm mt-1 px-3 btn-giris" asp-controller="Admin" style="background-color: var(--accent-color); font-weight: bold;" asp-action="Giris">@SharedLocalizer["Login"]</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-sm mt-1 px-3" asp-controller="Admin" style="border: 1px solid var(--accent-color); color: var(--accent-color); font-weight: bold;" asp-action="KayitOl">@SharedLocalizer["Register"]</a>
+                            </li>
+                        }
+                        
+                        <li class="nav-item ms-3 d-flex align-items-center">
+                            <form id="selectLanguage" asp-controller="Home" asp-action="SetLanguage" asp-route-returnUrl="@Context.Request.Path" method="post" class="d-inline mb-0 me-2">
+                                <select name="culture" onchange="this.form.submit();" class="form-select form-select-sm bg-transparent shadow-none" style="color: var(--accent-color); border-color: var(--accent-color); font-weight: bold; cursor: pointer;">
+                                    @if(currentCulture == "tr") {
+                                        <option value="tr" selected style="color: #000;">TR</option>
+                                        <option value="en" style="color: #000;">EN</option>
+                                    } else {
+                                        <option value="tr" style="color: #000;">TR</option>
+                                        <option value="en" selected style="color: #000;">EN</option>
+                                    }
+                                </select>
+                            </form>
+                            <button id="themeToggle" class="btn btn-outline-secondary rounded-circle d-flex justify-content-center align-items-center" style="width: 36px; height: 36px; padding: 0; border-color: var(--accent-color);">
+                                <span id="themeIcon" style="font-size: 1.1rem; line-height: 1;">🌙</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="@(ViewData["ContainerClass"] ?? "container")">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container" style="color: white;">
+            &copy; 2026 - LogAI - Tüm hakları saklıdır.
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            $('.select2-city').select2({
+                placeholder: "Seçiniz...",
+                allowClear: true,
+                width: '100%'
+            });
+        });
+    </script>
+    @if (TempData["Mesaj"] != null)
+    {
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Başarılı!',
+                    text: '@Html.Raw(TempData["Mesaj"])',
+                    showConfirmButton: false,
+                    timer: 4000,
+                    toast: true,
+                    position: 'top-end'
+                });
+            });
+        </script>
+    }
+    @if (ViewBag.Hata != null)
+    {
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Hata!',
+                    text: '@Html.Raw(ViewBag.Hata)',
+                    showConfirmButton: true
+                });
+            });
+        </script>
+    }
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const themeToggle = document.getElementById("themeToggle");
+            const themeIcon = document.getElementById("themeIcon");
+            const currentTheme = localStorage.getItem("theme") || "dark";
+
+            function setTheme(theme) {
+                if (theme === "light") {
+                    document.body.classList.add("light-mode");
+                    if (themeIcon) themeIcon.textContent = "☀️";
+                } else {
+                    document.body.classList.remove("light-mode");
+                    if (themeIcon) themeIcon.textContent = "🌙";
+                }
+                localStorage.setItem("theme", theme);
+            }
+
+            setTheme(currentTheme);
+
+            if (themeToggle) {
+                themeToggle.addEventListener("click", function () {
+                    const newTheme = document.body.classList.contains("light-mode") ? "dark" : "light";
+                    setTheme(newTheme);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

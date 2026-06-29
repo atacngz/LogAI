@@ -1,0 +1,269 @@
+@model LogAI.Models.TeklifTalep
+
+@{
+    ViewData["Title"] = "Talep Gönder";
+}
+
+<style>
+    .glass-login-wrapper {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 0;
+    }
+
+    .glass-login-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(15px); 
+        -webkit-backdrop-filter: blur(15px);
+        border-radius: 20px; 
+        border: 1px solid rgba(216, 206, 154, 0.3);
+        padding: 3rem;
+        box-shadow: 0 8px 32px 0 rgba(216, 206, 154, 0.2); 
+        width: 100%;
+        max-width: 650px; 
+    }
+
+    .glass-login-card h4 {
+        color: #D8CE9A;
+        font-weight: 600;
+        margin-bottom: 2rem;
+    }
+
+    .glass-input {
+        background-color: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        color: #D8CE9A !important;
+        border-radius: 10px;
+    }
+
+    .glass-input:focus {
+        background-color: rgba(255, 255, 255, 0.15) !important;
+        border-color: rgba(216, 206, 154, 0.5) !important;
+        box-shadow: none !important;
+    }
+
+    .form-floating > label {
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    .form-floating > .form-control:focus ~ label,
+    .form-floating > .form-control:not(:placeholder-shown) ~ label {
+        color: #ffffff;
+    }
+
+    .glass-btn {
+        background-color: #D8CE9A;
+        border: none;
+        border-radius: 10px;
+        font-weight: 500;
+        padding: 0.8rem;
+        transition: all 0.3s ease;
+        color: #0b1120;
+    }
+
+    .glass-btn:hover {
+        background-color: #c4ba8a;
+        transform: translateY(-2px); 
+    }
+
+    .glass-link {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .glass-link:hover {
+        color: #D8CE9A;
+    }
+
+    /* Select2 Theme Overrides */
+    .select2-container--default .select2-selection--single {
+        background-color: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        border-radius: 10px;
+        height: calc(3.5rem + 2px);
+    }
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        color: #D8CE9A !important;
+        padding-top: 1.625rem;
+        padding-bottom: 0.625rem;
+        padding-left: 0.75rem;
+        line-height: 1.25;
+    }
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+        height: calc(3.5rem + 2px);
+        right: 10px;
+    }
+    .select2-container--default .select2-selection--single .select2-selection__arrow b {
+        border-color: rgba(255, 255, 255, 0.6) transparent transparent transparent;
+    }
+    .select2-dropdown {
+        background-color: #1a1a1a;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        border-radius: 10px;
+    }
+    .select2-container--default .select2-results__option--selected {
+        background-color: rgba(216, 206, 154, 0.3) !important;
+    }
+    .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+        background-color: rgba(216, 206, 154, 0.5) !important;
+        color: white;
+    }
+    .select2-search--dropdown .select2-search__field {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 5px;
+    }
+    /* Hide label in floating form when using select2 if needed, but we'll leave it as is, 
+       just positioning it better */
+    .form-floating .select2-container {
+        padding-top: 1.2rem;
+    }
+</style>
+
+<div class="container glass-login-wrapper" style="margin-top: 50px;">
+    <div class="glass-login-card text-center">
+        <h4>Yeni Talep Oluştur</h4>
+        <p class="text-white-50 mb-4 fs-6">
+            Lütfen taşımak istediğiniz yük bilgilerini eksiksiz doldurun. Size en kısa sürede dönüş yapılacaktır.
+        </p>
+
+        <form asp-action="TalepGonder" method="post" class="w-100">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6 text-start">
+                    <div class="form-floating">
+                        <select asp-for="CikisSehri" class="form-select glass-input select2-city" required>
+                            <option value="">Seçiniz...</option>
+                            @foreach(var sehir in LogAI.Helpers.Sehirler.Liste) { <option value="@sehir">@sehir</option> }
+                        </select>
+                        <label asp-for="CikisSehri">Çıkış Şehri</label>
+                        <span asp-validation-for="CikisSehri" class="text-danger small"></span>
+                    </div>
+                </div>
+                <div class="col-md-6 text-start">
+                    <div class="form-floating">
+                        <select asp-for="VarisSehri" class="form-select glass-input select2-city" required>
+                            <option value="">Seçiniz...</option>
+                            @foreach(var sehir in LogAI.Helpers.Sehirler.Liste) { <option value="@sehir">@sehir</option> }
+                        </select>
+                        <label asp-for="VarisSehri">Varış Şehri</label>
+                        <span asp-validation-for="VarisSehri" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6 text-start">
+                    <div class="form-floating">
+                        <input asp-for="UrunTuru" class="form-control glass-input" placeholder="Ürün Türü" />
+                        <label asp-for="UrunTuru">Ürün Türü</label>
+                        <span asp-validation-for="UrunTuru" class="text-danger small"></span>
+                    </div>
+                </div>
+                <div class="col-md-6 text-start">
+                    <div class="form-floating">
+                        <input asp-for="GonderiTuru" class="form-control glass-input" placeholder="Gönderi Türü (Koli, Palet vb.)" />
+                        <label asp-for="GonderiTuru">Gönderi Türü (Koli, Palet vb.)</label>
+                        <span asp-validation-for="GonderiTuru" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6 text-start">
+                    <div class="form-floating">
+                        <select asp-for="AgirlikBirimi" class="form-select glass-input">
+                            <option value="">Seçiniz...</option>
+                            <option value="Kilo">Kilo</option>
+                            <option value="Ton">Ton</option>
+                        </select>
+                        <label asp-for="AgirlikBirimi">Ağırlık Birimi</label>
+                        <span asp-validation-for="AgirlikBirimi" class="text-danger small"></span>
+                    </div>
+                </div>
+                <div class="col-md-6 text-start">
+                    <div class="form-floating">
+                        <input asp-for="Hacim" class="form-control glass-input" placeholder="Hacim (Zorunlu Değil)" />
+                        <label asp-for="Hacim">Hacim (Zorunlu Değil)</label>
+                        <span asp-validation-for="Hacim" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-12 text-start">
+                    <div class="form-floating">
+                        <input asp-for="Miktar" type="text" class="form-control glass-input" placeholder="Ağırlık Miktarı" />
+                        <label asp-for="Miktar">Ağırlık Miktarı</label>
+                        <span asp-validation-for="Miktar" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4" style="border-color: rgba(216, 206, 154, 0.3);" />
+            <h5 class="text-start mb-3" style="color: #D8CE9A; font-size: 1rem;">İletişim Bilgileri</h5>
+
+            <div class="form-floating mb-3 text-start">
+                <input asp-for="AdSoyad" class="form-control glass-input" placeholder="@SharedLocalizer["FullNamePlaceholder"]" required />
+                <label asp-for="AdSoyad">@SharedLocalizer["FullNamePlaceholder"]</label>
+                <span asp-validation-for="AdSoyad" class="text-danger small"></span>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6 text-start">
+                    <div class="form-floating">
+                        <input asp-for="Telefon" class="form-control glass-input" placeholder="@SharedLocalizer["Phone"]" required />
+                        <label asp-for="Telefon">Telefon Numarası</label>
+                        <span asp-validation-for="Telefon" class="text-danger small"></span>
+                    </div>
+                </div>
+                <div class="col-md-6 text-start">
+                    <div class="form-floating">
+                        <input asp-for="Email" class="form-control glass-input" placeholder="E-Mail" required readonly />
+                        <label asp-for="Email">E-Mail Adresi</label>
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-grid mb-4">
+                <button type="submit" class="btn glass-btn fs-5 shadow-sm fw-bold">Talebi Gönder</button>
+            </div>
+
+            <p class="mb-0 text-white-50 text-center">
+                <a asp-action="GonderilenTalepler" class="glass-link fw-semibold">Geri Dön</a>
+            </p>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var gonderiTuruInput = document.getElementById('GonderiTuru');
+            var miktarInput = document.getElementById('Miktar');
+            var birimInput = document.getElementById('AgirlikBirimi');
+
+            function updateRequirements() {
+                var value = (gonderiTuruInput.value || '').toLowerCase();
+                if (value.includes('palet')) {
+                    miktarInput.removeAttribute('required');
+                    birimInput.removeAttribute('required');
+                } else {
+                    miktarInput.setAttribute('required', 'required');
+                    birimInput.setAttribute('required', 'required');
+                }
+            }
+
+            gonderiTuruInput.addEventListener('input', updateRequirements);
+            updateRequirements();
+        });
+    </script>
+}

@@ -1,0 +1,61 @@
+@model IEnumerable<LogAI.Models.TeklifTalep>
+@{
+    ViewData["Title"] = "Firma Paneli";
+}
+
+<div class="container mt-5 pt-5">
+    <h2 class="text-white mb-4"><i class="fas fa-building text-warning"></i> @SharedLocalizer["CompanyPanelRequests"]</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info" style="background-color: rgba(23, 162, 184, 0.1); border-color: #17a2b8; color: #17a2b8;">
+            Henüz firmanıza yönlendirilmiş bir talep bulunmuyor.
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            @foreach (var talep in Model)
+            {
+                <div class="col">
+                    <div class="card h-100" style="background-color: var(--card-bg); border: 1px solid var(--border-color);">
+                        <div class="card-header d-flex justify-content-between align-items-center" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                            <span class="badge @(talep.TalepDurumu == "Bekliyor" ? "bg-warning text-dark" : "bg-success")">
+                                @talep.TalepDurumu
+                            </span>
+                            <small class="text-muted">@talep.OlusturulmaTarihi.ToString("dd.MM.yyyy HH:mm")</small>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title text-white mb-3">
+                                <i class="fas fa-route text-primary"></i> @talep.CikisSehri ➔ @talep.VarisSehri
+                            </h5>
+                            <p class="card-text mb-1"><strong>Müşteri:</strong> @talep.AdSoyad</p>
+                            <p class="card-text mb-1"><strong>Ürün Türü:</strong> @(string.IsNullOrEmpty(talep.UrunTuru) ? "-" : talep.UrunTuru)</p>
+                            <p class="card-text mb-1"><strong>Gönderi Türü:</strong> @(string.IsNullOrEmpty(talep.GonderiTuru) ? "-" : talep.GonderiTuru)</p>
+                            <p class="card-text mb-1"><strong>Miktar:</strong> @talep.Miktar @(string.IsNullOrEmpty(talep.AgirlikBirimi) ? "" : talep.AgirlikBirimi)</p>
+                            <p class="card-text mb-1"><strong>Hacim:</strong> @(string.IsNullOrEmpty(talep.Hacim) ? "Belirtilmedi" : talep.Hacim)</p>
+                            @if(talep.SistemFiyati.HasValue && talep.SistemFiyati.Value > 0)
+                            {
+                                <p class="card-text mb-3 text-warning"><strong><i class="fas fa-robot"></i> Sistem Teklifi:</strong> @talep.SistemFiyati?.ToString("N2") TL</p>
+                            }
+                            else
+                            {
+                                <p class="card-text mb-3 text-muted"><strong><i class="fas fa-robot"></i> Sistem Teklifi:</strong> Belirtilmedi</p>
+                            }
+
+                            <a asp-action="Sohbet" asp-route-id="@talep.Id" class="btn btn-outline-warning w-100 mb-2">
+                                <i class="fas fa-comments"></i> Müşteriyle Mesajlaş
+                            </a>
+                            <form asp-action="Sil" method="post" onsubmit="return confirm('Bu talebi listenizden kaldırmak istediğinize emin misiniz? Müşteri farklı bir firmaya yönlendirilebilir.');">
+                                <input type="hidden" name="id" value="@talep.Id" />
+                                <button type="submit" class="btn btn-outline-danger w-100">
+                                    <i class="fas fa-trash"></i> Talebi Sil / Reddet
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

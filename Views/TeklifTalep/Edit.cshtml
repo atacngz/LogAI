@@ -1,0 +1,98 @@
+@model LogAI.Models.TeklifTalep
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>TeklifTalep</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="CikisSehri" class="control-label"></label>
+                <select asp-for="CikisSehri" class="form-select select2-city" required>
+                    <option value="">Seçiniz...</option>
+                    @foreach(var sehir in LogAI.Helpers.Sehirler.Liste) { <option value="@sehir">@sehir</option> }
+                </select>
+                <span asp-validation-for="CikisSehri" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="VarisSehri" class="control-label"></label>
+                <select asp-for="VarisSehri" class="form-select select2-city" required>
+                    <option value="">Seçiniz...</option>
+                    @foreach(var sehir in LogAI.Helpers.Sehirler.Liste) { <option value="@sehir">@sehir</option> }
+                </select>
+                <span asp-validation-for="VarisSehri" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UrunTuru" class="control-label"></label>
+                <input asp-for="UrunTuru" class="form-control" />
+                <span asp-validation-for="UrunTuru" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="GonderiTuru" class="control-label"></label>
+                <input asp-for="GonderiTuru" class="form-control" />
+                <span asp-validation-for="GonderiTuru" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AgirlikBirimi" class="control-label"></label>
+                <select asp-for="AgirlikBirimi" class="form-select" required>
+                    <option value="Kilo">Kilo</option>
+                    <option value="Ton">Ton</option>
+                </select>
+                <span asp-validation-for="AgirlikBirimi" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Miktar" class="control-label"></label>
+                <input asp-for="Miktar" type="number" step="0.01" class="form-control" />
+                <span asp-validation-for="Miktar" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Hacim" class="control-label"></label>
+                <input asp-for="Hacim" class="form-control" />
+                <span asp-validation-for="Hacim" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AdSoyad" class="control-label"></label>
+                <input asp-for="AdSoyad" class="form-control" />
+                <span asp-validation-for="AdSoyad" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Telefon" class="control-label"></label>
+                <input asp-for="Telefon" class="form-control" />
+                <span asp-validation-for="Telefon" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TalepDurumu" class="control-label"></label>
+                <input asp-for="TalepDurumu" class="form-control" />
+                <span asp-validation-for="TalepDurumu" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="OlusturulmaTarihi" class="control-label"></label>
+                <input asp-for="OlusturulmaTarihi" class="form-control" />
+                <span asp-validation-for="OlusturulmaTarihi" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

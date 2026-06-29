@@ -1,0 +1,156 @@
+@{
+    ViewData["Title"] = "Kayıt Ol - LogAI";
+}
+
+<style>
+    #chat-widget-container,
+    .chat-bubble,
+    [class*="chat-"] {
+        display: none !important;
+    }
+    
+
+    .glass-login-wrapper {
+        min-height: 90vh; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 0; 
+    }
+
+    .glass-login-card {
+        background: rgba(255, 255, 255, 0.05); 
+        backdrop-filter: blur(15px); 
+        -webkit-backdrop-filter: blur(15px);
+        border-radius: 20px;
+        border: 1px solid rgba(216, 206, 154, 0.3); 
+        
+        width: 100%;
+        max-width: 650px; 
+        height: auto; 
+        max-height: none; 
+
+        padding: 3rem; 
+        box-shadow: 0 8px 32px 0 rgba(216, 206, 154, 0.2); 
+        
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+        .glass-login-card h4 {
+            color: #D8CE9A;
+            font-weight: 600;
+            margin-bottom: 2.5rem; 
+        }
+
+    .glass-input {
+        background-color: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        color: #D8CE9A !important;
+        border-radius: 10px;
+        font-family: 'Poppins', sans-serif !important;
+    }
+
+        .glass-input:focus {
+            background-color: rgba(255, 255, 255, 0.15) !important;
+            border-color: rgba(216, 206, 154, 0.5) !important;
+            box-shadow: none !important;
+        }
+
+    .form-floating > label {
+        color: rgba(255, 255, 255, 0.6);
+        font-family: 'Poppins', sans-serif !important;
+    }
+
+    .form-floating > .form-control:focus ~ label,
+    .form-floating > .form-control:not(:placeholder-shown) ~ label {
+        color: #ffffff;
+    }
+
+    
+    .glass-btn {
+        background-color: #D8CE9A;
+        border: none;
+        border-radius: 10px;
+        font-weight: 500;
+        padding: 0.8rem;
+        transition: all 0.3s ease;
+        font-family: 'Oswald', sans-serif !important; 
+    }
+
+        .glass-btn:hover {
+            background-color: #c4ba8a; 
+            transform: translateY(-2px);
+        }
+
+    
+    .glass-link {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: color 0.3s ease;
+        font-family: 'Poppins', sans-serif !important;
+    }
+
+        .glass-link:hover {
+            color: #D8CE9A;
+        }
+</style>
+
+<div class="container glass-login-wrapper" style="margin-top: 30px;">
+    <div class="glass-login-card text-center">
+        <h4 style="color: #D8CE9A;">Kayıt Ol</h4>
+        <form asp-controller="Admin" asp-action="KayitOl" method="post" class="w-100">
+
+            @if (ViewBag.Hata != null)
+            {
+                <div class="alert mb-4 text-center" style="background-color: rgba(220, 53, 69, 0.15); border: 1px solid rgba(220, 53, 69, 0.3); color: #ffcccc; border-radius: 10px;">
+                    @ViewBag.Hata
+                </div>
+            }
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6 text-start">
+                    <div class="form-floating">
+                        <input type="text" name="adSoyad" id="adSoyad" class="form-control glass-input" placeholder="@SharedLocalizer["FullNamePlaceholder"]" required>
+                        <label for="adSoyad">Adınız Soyadınız</label>
+                    </div>
+                </div>
+                <div class="col-md-6 text-start">
+                    <div class="form-floating">
+                        <input type="tel" name="telefon" id="telefon" class="form-control glass-input" placeholder="@SharedLocalizer["Phone"]" required>
+                        <label for="telefon">Telefon Numaranız</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-floating mb-3 text-start">
+                <input type="email" name="email" id="email" class="form-control glass-input" placeholder="E-Mail" required>
+                <label for="email">E-Mail Adresiniz</label>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6 text-start">
+                    <div class="form-floating">
+                        <input type="password" name="sifre" id="sifre" class="form-control glass-input" placeholder="Şifre" required>
+                        <label for="sifre">Şifreniz</label>
+                    </div>
+                </div>
+                <div class="col-md-6 text-start">
+                    <div class="form-floating">
+                        <input type="password" name="sifreTekrar" id="sifreTekrar" class="form-control glass-input" placeholder="Tekrar Şifre" required>
+                        <label for="sifreTekrar">Şifrenizi Tekrar Girin</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-grid mb-4">
+                <button type="submit" class="btn glass-btn text-white fs-5 shadow-sm">Hesap Oluştur</button>
+            </div>
+            <p class="mb-0 text-white-50 text-center">
+                Zaten hesabınız var mı? <a asp-controller="Admin" asp-action="Giris" class="glass-link fw-semibold">Giriş Yapın!</a>
+            </p>
+
+        </form>
+    </div>
+</div>

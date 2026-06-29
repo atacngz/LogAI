@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Home" xml:space="preserve">
+    <value>Ana Sayfa</value>
+  </data>
+  <data name="GetQuote" xml:space="preserve">
+    <value>Teklif Al</value>
+  </data>
+  <data name="SentRequests" xml:space="preserve">
+    <value>Gönderilen Talepler</value>
+  </data>
+  <data name="AboutUs" xml:space="preserve">
+    <value>Hakkımızda</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>İletişim</value>
+  </data>
+  <data name="PriceManagement" xml:space="preserve">
+    <value>Fiyat Yönetimi</value>
+  </data>
+  <data name="ReceivedRequests" xml:space="preserve">
+    <value>Gelen Talepler</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>Giriş Yap</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Kayıt Ol</value>
+  </data>
+  <data name="MyAccount" xml:space="preserve">
+    <value>Hesap Bilgilerim</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Çıkış Yap</value>
+  </data>
+  <data name="MainTitle" xml:space="preserve">
+    <value>Lojistik Operasyonlarınızı Yapay Zeka ile Hızlandırın</value>
+  </data>
+  <data name="MainDesc" xml:space="preserve">
+    <value>Geleneksel fiyat teklifi bekleme sürelerine son! LogAI asistanı sayesinde rotanızı ve yükünüzü söyleyin, saniyeler içinde en uygun fiyat teklifini alın.</value>
+  </data>
+  <data name="GetQuoteNow" xml:space="preserve">
+    <value>Hemen Teklif Al</value>
+  </data>
+  <data name="WhyLogAI" xml:space="preserve">
+    <value>Neden LogAI?</value>
+  </data>
+  <data name="Feature1Title" xml:space="preserve">
+    <value>Hızlı Fiyat Teklifleri</value>
+  </data>
+  <data name="Feature1Desc" xml:space="preserve">
+    <value>Binlerce satırlık karmaşık fiyat tabloları arasında kaybolmayın. Doğal dilde yazın, sistemimiz saniyeler içinde veritabanındaki en güncel fiyatı size sunsun.</value>
+  </data>
+  <data name="Feature2Title" xml:space="preserve">
+    <value>Doğrudan İletişim</value>
+  </data>
+  <data name="Feature2Desc" xml:space="preserve">
+    <value>Sistemimizde kayıtlı yüzlerce Avrupa ve Asya rotası için anında sonuç alın. Fiyat bulunamayan özel rotalarınız için talebiniz otomatik olarak operasyon ekibimize iletilir.</value>
+  </data>
+  <data name="Feature3Title" xml:space="preserve">
+    <value>7/24 Kesintisiz İletişim</value>
+  </data>
+  <data name="Feature3Desc" xml:space="preserve">
+    <value>Mesai saatlerini beklemenize gerek yok. LogAI asistanınız, sayfanın sağ alt köşesinde her an sorularınızı yanıtlamak ve taleplerinizi kaydetmek için hazır bekliyor.</value>
+  </data>
+  <data name="ChatAssistant" xml:space="preserve">
+    <value>LogAI Asistan</value>
+  </data>
+  <data name="ChatOnline" xml:space="preserve">
+    <value>Çevrimiçi - Size yardımcı olmaya hazır</value>
+  </data>
+  <data name="ChatWelcome" xml:space="preserve">
+    <value>Merhaba! Ben LogAI. Size en uygun lojistik fiyatını saniyeler içinde hesaplayabilirim. Lütfen bana Çıkış Şehrini, Varış Şehrini ve taşıtmak istediğiniz Yük Tipini / Miktarını söyleyin.</value>
+  </data>
+  <data name="ChatPlaceholder" xml:space="preserve">
+    <value>Örn: İzmir'den Bursa'ya 10 ton demir...</value>
+  </data>
+  <data name="ChatSend" xml:space="preserve">
+    <value>Gönder</value>
+  </data>
+  <data name="ChatLoading" xml:space="preserve">
+    <value>Sistem taranıyor, lütfen bekleyin... ⏳</value>
+  </data>
+  <data name="QuickBtn1" xml:space="preserve">
+    <value>Kargo teklifi al</value>
+  </data>
+  <data name="QuickBtn2" xml:space="preserve">
+    <value>Kargo maliyeti hesapla</value>
+  </data>
+  <data name="QuickBtn3" xml:space="preserve">
+    <value>Ne gönderebilirim?</value>
+  </data>
+  <data name="QuickBtn4" xml:space="preserve">
+    <value>Kargo ücretlerini kontrol et</value>
+  </data>
+  <data name="AdminPanel" xml:space="preserve">
+    <value>Admin Panel</value>
+  </data>
+  <data name="CompanyPanel" xml:space="preserve">
+    <value>Firma Panel</value>
+  </data>
+  <data name="MyRequests" xml:space="preserve">
+    <value>Taleplerim</value>
+  </data>
+  <data name="MyProfile" xml:space="preserve">
+    <value>Profilim</value>
+  </data>
+  <data name="LogAINin" xml:space="preserve">
+    <value>Lojistiğin</value>
+  </data>
+  <data name="DigitalTwin" xml:space="preserve">
+    <value>Yapay Zeka Platformu</value>
+  </data>
+  <data name="HomeDesc" xml:space="preserve">
+    <value>LogAI, lojistik firmaları ile müşterileri bir araya getiren akıllı bir eşleştirme platformudur. Yapay zeka asistanımız sayesinde saniyeler içinde fiyat teklifi alın, firmalarla doğrudan ve şeffaf bir şekilde iletişime geçin.</value>
+  </data>
+  <data name="LoginToChat" xml:space="preserve">
+    <value>Giriş Yaparak Sohbete Başla</value>
+  </data>
+  <data name="LoginToRequest" xml:space="preserve">
+    <value>Giriş Yaparak Talep Gönder</value>
+  </data>
+  <data name="ForSmartShipping" xml:space="preserve">
+    <value>Hızlı ve Güvenilir İşbirlikleri İçin</value>
+  </data>
+  <data name="EverythingYouNeed" xml:space="preserve">
+    <value>İhtiyacınız Olan Tek Platform</value>
+  </data>
+  <data name="SmartShippingDesc" xml:space="preserve">
+    <value>Müşterilerin taleplerini en uygun lojistik firmalarıyla buluşturan yenilikçi çözüm.</value>
+  </data>
+  <data name="Feature1Desc2" xml:space="preserve">
+    <value>Lojistik firmalarından saniyeler içinde fiyat teklifi alın, teklif sürecini hızlandırın.</value>
+  </data>
+  <data name="Feature2Desc2" xml:space="preserve">
+    <value>Müşteriler ve lojistik firmaları arasında şeffaf, hızlı ve güvenilir bir iletişim köprüsü kurun.</value>
+  </data>
+  <data name="Feature3Title2" xml:space="preserve">
+    <value>Akıllı Eşleştirme</value>
+  </data>
+  <data name="Feature3Desc2" xml:space="preserve">
+    <value>Talebinize en uygun lojistik firmalarını anında bulun, zamandan ve maliyetten tasarruf edin.</value>
+  </data>
+  <data name="Feature4Title" xml:space="preserve">
+    <value>Kolay Takip Sistemi</value>
+  </data>
+  <data name="Feature4Desc" xml:space="preserve">
+    <value>Tüm teklif süreçlerinizi, mesajlarınızı ve anlaşmalarınızı tek bir ekrandan kolayca yönetin.</value>
+  </data>
+  <data name="Feature5Title" xml:space="preserve">
+    <value>Yapay Zeka Destekli</value>
+  </data>
+  <data name="Feature5Desc" xml:space="preserve">
+    <value>Yapay zeka asistanımız süreç boyunca size rehberlik eder, en iyi firmayı seçmenizi kolaylaştırır.</value>
+  </data>
+  <data name="Feature6Title" xml:space="preserve">
+    <value>Tarafsız Köprü Platformu</value>
+  </data>
+  <data name="Feature6Desc" xml:space="preserve">
+    <value>Biz bir lojistik firması değiliz; ihtiyacınız olan hizmeti en doğru firmadan almanızı sağlayan köprüyüz.</value>
+  </data>
+  <data name="Innovative" xml:space="preserve">
+    <value>Yenilikçi</value>
+  </data>
+  <data name="InnovativeDesc" xml:space="preserve">
+    <value>Geleneksel lojistik süreçlerini yapay zeka ile dönüştürerek sektörde fark yaratıyoruz.</value>
+  </data>
+  <data name="Fast" xml:space="preserve">
+    <value>Hızlı</value>
+  </data>
+  <data name="FastDesc" xml:space="preserve">
+    <value>Saniyeler içinde fiyat teklifi alın, operasyonel bekleme sürelerini sıfıra indirin.</value>
+  </data>
+  <data name="Reliable" xml:space="preserve">
+    <value>Güvenilir</value>
+  </data>
+  <data name="ReliableDesc" xml:space="preserve">
+    <value>Yılların getirdiği sektör tecrübesini, hatasız çalışan yapay zeka algoritmalarıyla birleştiriyoruz.</value>
+  </data>
+  <data name="AllRightsReserved" xml:space="preserve">
+    <value>Tüm hakları saklıdır.</value>
+  </data>
+  <data name="DashboardPriceManagement" xml:space="preserve">
+    <value>Dashboard &amp; Fiyat Yönetimi</value>
+  </data>
+  <data name="TotalRequestsCount" xml:space="preserve">
+    <value>Toplam Talep Sayısı</value>
+  </data>
+  <data name="PendingApprovals" xml:space="preserve">
+    <value>Bekleyen Onaylar</value>
+  </data>
+  <data name="CompletedDeliveries" xml:space="preserve">
+    <value>Tamamlanan Teslimatlar</value>
+  </data>
+  <data name="EstimatedMonthlyRevenue" xml:space="preserve">
+    <value>Tahmini Aylık Ciro</value>
+  </data>
+  <data name="AddNewPrice" xml:space="preserve">
+    <value>Yeni Fiyat Ekle</value>
+  </data>
+  <data name="ExportToExcel" xml:space="preserve">
+    <value>Excel'e Aktar</value>
+  </data>
+  <data name="ExportToPDF" xml:space="preserve">
+    <value>PDF Oluştur</value>
+  </data>
+  <data name="Origin" xml:space="preserve">
+    <value>Çıkış Yeri</value>
+  </data>
+  <data name="Destination" xml:space="preserve">
+    <value>Varış Yeri</value>
+  </data>
+  <data name="TransportType" xml:space="preserve">
+    <value>Taşıma Tipi</value>
+  </data>
+  <data name="MinWeightKg" xml:space="preserve">
+    <value>Min. Ağırlık (kg)</value>
+  </data>
+  <data name="MaxWeightKg" xml:space="preserve">
+    <value>Maks. Ağırlık (kg)</value>
+  </data>
+  <data name="PriceTRY" xml:space="preserve">
+    <value>Fiyat (₺)</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>İşlemler</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Detaylar</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="NoPriceFound" xml:space="preserve">
+    <value>Fiyat bulunamadı.</value>
+  </data>
+  <data name="MyRequestsCustomer" xml:space="preserve">
+    <value>Taleplerim (Müşteri Paneli)</value>
+  </data>
+  <data name="SentRequestsDesc" xml:space="preserve">
+    <value>LogAI'ye gönderdiğiniz lojistik talepleri ve mevcut durumları.</value>
+  </data>
+  <data name="RequestID" xml:space="preserve">
+    <value>Talep ID</value>
+  </data>
+  <data name="CargoType" xml:space="preserve">
+    <value>Yük Tipi</value>
+  </data>
+  <data name="Weight" xml:space="preserve">
+    <value>Ağırlık</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Tarih</value>
+  </data>
+  <data name="GoToChat" xml:space="preserve">
+    <value>Sohbete Git</value>
+  </data>
+  <data name="NoSentRequests" xml:space="preserve">
+    <value>Henüz gönderilmiş bir talebiniz bulunmamaktadır.</value>
+  </data>
+  <data name="CompanyPanelRequests" xml:space="preserve">
+    <value>Firma Paneli - Gelen Talepler</value>
+  </data>
+  <data name="ReceivedRequestsDesc" xml:space="preserve">
+    <value>Müşteriler tarafından LogAI asistanı üzerinden gönderilen tüm talepler.</value>
+  </data>
+  <data name="Received" xml:space="preserve">
+    <value>Gelen</value>
+  </data>
+  <data name="QuoteSent" xml:space="preserve">
+    <value>Teklif İletildi</value>
+  </data>
+  <data name="UnderCustomerReview" xml:space="preserve">
+    <value>Müşteri İncelemesinde</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>Onaylandı</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>Reddedildi</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>Müşteri</value>
+  </data>
+  <data name="ContactText" xml:space="preserve">
+    <value>İletişim</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Hoş Geldiniz</value>
+  </data>
+  <data name="YourEmail" xml:space="preserve">
+    <value>Email adresiniz</value>
+  </data>
+  <data name="YourPassword" xml:space="preserve">
+    <value>Şifreniz</value>
+  </data>
+  <data name="RememberMe" xml:space="preserve">
+    <value>Beni Hatırla</value>
+  </data>
+  <data name="DontHaveAccount" xml:space="preserve">
+    <value>Hesabınız yok mu?</value>
+  </data>
+  <data name="ForgotYourPassword" xml:space="preserve">
+    <value>Şifrenizi mi unuttunuz?</value>
+  </data>
+  <data name="CreateNewAccount" xml:space="preserve">
+    <value>Yeni Hesap Oluştur</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>Adınız Soyadınız</value>
+  </data>
+  <data name="FullNamePlaceholder" xml:space="preserve">
+    <value>Ad Soyad</value>
+  </data>
+  <data name="PhoneNumber" xml:space="preserve">
+    <value>Telefon Numaranız</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="AlreadyHaveAccount" xml:space="preserve">
+    <value>Zaten hesabınız var mı?</value>
+  </data>
+  <data name="ProfileInfo" xml:space="preserve">
+    <value>Profil Bilgileri</value>
+  </data>
+  <data name="AccountSettings" xml:space="preserve">
+    <value>Hesap Ayarlarınız</value>
+  </data>
+  <data name="UpdateFullName" xml:space="preserve">
+    <value>Ad Soyad Güncelle</value>
+  </data>
+  <data name="UpdatePassword" xml:space="preserve">
+    <value>Şifre Güncelle</value>
+  </data>
+  <data name="UpdatePasswordBtn" xml:space="preserve">
+    <value>Şifreyi Güncelle</value>
+  </data>
+  <data name="YourNewPassword" xml:space="preserve">
+    <value>Yeni Şifreniz</value>
+  </data>
+  <data name="YourNewPasswordConfirm" xml:space="preserve">
+    <value>Yeni Şifre (Tekrar)</value>
+  </data>
+  <data name="DeleteAccount" xml:space="preserve">
+    <value>Hesabı Sil</value>
+  </data>
+  <data name="StatusWaiting" xml:space="preserve">
+    <value>Bekliyor</value>
+  </data>
+  <data name="StatusCompleted" xml:space="preserve">
+    <value>Sonuçlandı</value>
+  </data>
+  <data name="StatusCancelled" xml:space="preserve">
+    <value>İptal Edildi</value>
+  </data>
+  <data name="ChatStart" xml:space="preserve">
+    <value>Sohbete Başla</value>
+  </data>
+  <data name="RequestSend" xml:space="preserve">
+    <value>Talep Gönder</value>
+  </data>
+  <data name="AboutUsTitle" xml:space="preserve">
+    <value>Lojistikte Yeni Bir Dönem: LogAI</value>
+  </data>
+  <data name="AboutUsP1" xml:space="preserve">
+    <value>2021 yılında, küresel tedarik zincirindeki aksamaların zirve yaptığı bir dönemde kurulduk. Kurucularımız, lojistik sektöründeki en büyük problemin 'iletişimsizlik' ve 'şeffaflık eksikliği' olduğunu fark etti. Günlerce süren fiyat teklifi bekleme süreleri ve karmaşık iletişim trafiği, hem müşterileri hem de lojistik firmalarını yoruyordu.</value>
+  </data>
+  <data name="AboutUsP2" xml:space="preserve">
+    <value>İşte tam bu noktada LogAI fikri doğdu. Amacımız bir lojistik firması olmak değil; teknolojinin gücünü kullanarak müşterilerle doğru lojistik partnerlerini bir araya getiren bağımsız ve güvenilir bir köprü inşa etmekti. 2023 yılında, yapay zeka entegrasyonumuzu tamamlayarak sektörde bir ilke imza attık.</value>
+  </data>
+  <data name="ContactTitle" xml:space="preserve">
+    <value>Bize Ulaşın</value>
+  </data>
+  <data name="ContactDesc" xml:space="preserve">
+    <value>Sistemle ilgili bir sorununuz mu var veya operasyonel bir detay mı görüşmek istiyorsunuz? Ekibimiz size yardımcı olmaya hazır.</value>
+  </data>
+  <data name="AboutUsP3" xml:space="preserve">
+    <value>Bugün LogAI, yapay zeka destekli akıllı asistanı sayesinde karmaşık lojistik taleplerinizi saniyeler içinde analiz ediyor. İhtiyacınıza en uygun firmaları bularak anında fiyat almanızı, doğrudan ve şeffaf bir iletişim kurmanızı sağlıyor.</value>
+  </data>
+  <data name="AboutUsP4" xml:space="preserve">
+    <value>Geleneksel ve hantal süreçleri geride bıraktık. LogAI ile artık lojistik sadece bir tık uzağınızda ve her zamankinden daha akıllı. Yüzlerce firma ve binlerce mutlu müşteriyle büyümeye devam ediyoruz. Bizimle bu yenilikçi yolculuğa katılın!</value>
+  </data>
+</root>

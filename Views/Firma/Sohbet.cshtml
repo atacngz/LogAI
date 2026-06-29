@@ -1,0 +1,82 @@
+@model IEnumerable<LogAI.Models.SohbetMesaji>
+@using System.Security.Claims
+@{
+    ViewData["Title"] = "Müşteri ile Sohbet";
+    var talep = ViewBag.Talep as LogAI.Models.TeklifTalep;
+    var myEmail = User.FindFirstValue(ClaimTypes.Email);
+}
+
+<div class="container mt-5 pt-5 mb-5">
+    <div class="row">
+
+        <div class="col-md-4 mb-4">
+            <div class="card p-4" style="background-color: var(--card-bg); border: 1px solid var(--border-color);">
+                <h5 class="text-warning mb-4">Talep Detayları</h5>
+                <p><strong>Müşteri:</strong> @talep.AdSoyad</p>
+                <p><strong>Rota:</strong> @talep.CikisSehri ➔ @talep.VarisSehri</p>
+                <p><strong>Yük:</strong> @talep.UrunTuru - @talep.GonderiTuru (@talep.Miktar @talep.AgirlikBirimi)</p>
+                <p><strong>Tarih:</strong> @talep.OlusturulmaTarihi.ToString("dd.MM.yyyy HH:mm")</p>
+                <p><strong>Durum:</strong> <span class="badge bg-info text-dark">@talep.TalepDurumu</span></p>
+                <hr style="border-color: rgba(255,255,255,0.1);" />
+                <a asp-action="Index" class="btn btn-outline-light w-100"><i class="fas fa-arrow-left"></i> Taleplere Dön</a>
+            </div>
+        </div>
+
+
+        <div class="col-md-8">
+            <div class="card" style="background-color: var(--card-bg); border: 1px solid var(--border-color); height: 600px; display: flex; flex-direction: column;">
+                <div class="card-header" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <h5 class="mb-0 text-white"><i class="fas fa-comments text-primary"></i> Müşteri ile Mesajlaşma</h5>
+                </div>
+                
+
+                <div class="card-body" style="overflow-y: auto; flex-grow: 1; padding: 20px; display: flex; flex-direction: column; gap: 15px;">
+                    @if (!Model.Any())
+                    {
+                        <div class="text-center text-muted mt-5">
+                            <i class="fas fa-comment-dots fa-3x mb-3"></i>
+                            <p>Henüz bir mesaj yok. Müşteriye ilk mesajı siz gönderin.</p>
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var msj in Model)
+                        {
+                            bool isMe = msj.GonderenEmail == myEmail;
+                            <div class="d-flex justify-content-@(isMe ? "end" : "start")">
+                                <div style="max-width: 75%; padding: 12px 18px; border-radius: 15px; 
+                                    @(isMe ? "background-color: #2b5cff; color: white; border-bottom-right-radius: 5px;" 
+                                           : "background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; border-bottom-left-radius: 5px;")">
+                                    <div style="font-size: 0.85rem; opacity: 0.7; margin-bottom: 5px;">
+                                        @(isMe ? "Siz" : "Müşteri") • @msj.Tarih.ToString("HH:mm")
+                                    </div>
+                                    <div style="line-height: 1.4;">
+                                        @msj.Mesaj
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+
+
+                <div class="card-footer" style="border-top: 1px solid rgba(255,255,255,0.1); background-color: rgba(0,0,0,0.2);">
+                    <form asp-action="MesajGonder" method="post" class="d-flex gap-2">
+                        <input type="hidden" name="talepId" value="@talep.Id" />
+                        <input type="text" name="mesaj" class="form-control" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;" placeholder="Mesajınızı yazın..." required autocomplete="off" />
+                        <button type="submit" class="btn btn-primary px-4"><i class="fas fa-paper-plane"></i> Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+    document.addEventListener("DOMContentLoaded", function() {
+        var chatBody = document.querySelector('.card-body');
+        if (chatBody) {
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+    });
+</script>

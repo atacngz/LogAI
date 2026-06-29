@@ -1,0 +1,77 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<style>
+    .logai-text {
+        color: #D8CE9A !important;
+    }
+
+    .logai-border {
+        border-color: #D8CE9A !important;
+    }
+
+    .clickable-card {
+        cursor: pointer;
+        text-decoration: none;
+    }
+    
+    .clickable-card:hover .card {
+        transform: translateY(-5px);
+        box-shadow: 0 1rem 3rem rgba(0,0,0,.175) !important;
+    }
+</style>
+
+<div class="container pb-5" style="margin-top: 150px;">
+
+    <h1 class="logai-text mb-4 fs-2 fw-semibold">Dashboard</h1>
+
+    <div class="row mb-5">
+        
+        <div class="col-md-3 mb-4">
+            <a href="@Url.Action("Index", "TeklifTalep")" class="clickable-card">
+                <div class="card text-white shadow-lg" style="background-color: #0d6efd; border-radius: 12px; border: none; transition: transform 0.3s ease;">
+                    <div class="card-body py-4 text-center">
+                        <h6 class="card-title text-uppercase mb-3" style="color: rgba(255,255,255,0.8); font-size: 1rem;">Toplam Talep</h6>
+                        <h2 class="mb-0 fw-bold">@ViewBag.ToplamTalep</h2>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-md-3 mb-4">
+            <a href="@Url.Action("Index", "TeklifTalep", new { status = "Bekliyor" })" class="clickable-card">
+                <div class="card text-dark shadow-lg" style="background-color: #ffc107; border-radius: 12px; border: none; transition: transform 0.3s ease;">
+                    <div class="card-body py-4 text-center">
+                        <h6 class="card-title text-uppercase mb-3" style="color: rgba(0,0,0,0.6); font-size: 1rem;">Bekleyen</h6>
+                        <h2 class="mb-0 fw-bold">@ViewBag.BekleyenOnaylar</h2>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <a href="@Url.Action("Index", "TeklifTalep", new { status = "İşleme Alındı" })" class="clickable-card">
+                <div class="card text-white shadow-lg" style="background-color: #17a2b8; border-radius: 12px; border: none; transition: transform 0.3s ease;">
+                    <div class="card-body py-4 text-center">
+                        <h6 class="card-title text-uppercase mb-3" style="color: rgba(255,255,255,0.8); font-size: 1rem;">İşleme Alınan</h6>
+                        <h2 class="mb-0 fw-bold">@ViewBag.IslemeAlinanlar</h2>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-md-3 mb-4">
+            <a href="@Url.Action("Index", "TeklifTalep", new { status = "Tamamlananlar" })" class="clickable-card">
+                <div class="card text-white shadow-lg" style="background-color: #198754; border-radius: 12px; border: none; transition: transform 0.3s ease;">
+                    <div class="card-body py-4 text-center">
+                        <h6 class="card-title text-uppercase mb-3" style="color: rgba(255,255,255,0.8); font-size: 1rem;">Sonuçlanan</h6>
+                        <h2 class="mb-0 fw-bold">@ViewBag.TamamlananTeslimatlar</h2>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+    </div>
+
+</div>

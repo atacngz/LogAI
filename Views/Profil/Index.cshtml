@@ -1,0 +1,111 @@
+@model LogAI.Models.Kullanici
+@{
+    ViewData["Title"] = SharedLocalizer["MyAccount"];
+}
+
+<style>
+    .profile-card {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text-color);
+    }
+    .profile-card .card-header {
+        background-color: rgba(255, 255, 255, 0.05) !important;
+        border-bottom: 1px solid var(--border-color);
+        color: var(--text-color) !important;
+    }
+    .profile-card label {
+        color: var(--text-color);
+    }
+    .profile-card .form-control {
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-color);
+        color: var(--text-color);
+    }
+    .profile-card .form-control:focus {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: var(--text-color);
+        box-shadow: none;
+        border-color: #4da3ff;
+    }
+    .profile-card .text-primary {
+        color: #4da3ff !important;
+    }
+    .profile-card .text-secondary {
+        color: rgba(255,255,255,0.7) !important;
+    }
+    .profile-card hr {
+        border-color: rgba(255,255,255,0.1);
+    }
+</style>
+
+<div class="container mt-5 pt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card profile-card shadow-lg rounded-lg mb-5">
+                <div class="card-header text-center py-3">
+                    <h4 class="mb-0">👤 @SharedLocalizer["MyAccount"]</h4>
+                </div>
+                <div class="card-body p-4">
+                    @if (TempData["Basari"] != null)
+                    {
+                        <div class="alert alert-success">@TempData["Basari"]</div>
+                    }
+                    @if (TempData["Hata"] != null)
+                    {
+                        <div class="alert alert-danger">@TempData["Hata"]</div>
+                    }
+
+                    <form asp-controller="Profil" asp-action="Index" method="post">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">@SharedLocalizer["FullNamePlaceholder"]</label>
+                                <input type="text" name="adSoyad" class="form-control" value="@Model.AdSoyad" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">@SharedLocalizer["Phone"]</label>
+                                <input type="tel" name="telefon" class="form-control" value="@Model.Telefon" required />
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-primary">E-Mail Adresi (Değiştirirseniz yeniden doğrulama gerekir)</label>
+                            <input type="email" name="yeniEmail" class="form-control border-primary" value="@Model.Email" required />
+                        </div>
+                        <hr />
+                        <h5 class="mb-3 text-secondary">Şifre Değiştir (İsteğe Bağlı)</h5>
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Yeni Şifre</label>
+                                <input type="password" name="yeniSifre" class="form-control" placeholder="Yeni şifreniz (Değiştirmek istemiyorsanız boş bırakın)" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Yeni Şifre Tekrar</label>
+                                <input type="password" name="yeniSifreTekrar" class="form-control" placeholder="Yeni şifreniz tekrar" />
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-warning">Mevcut Şifreniz (Değişiklikleri kaydetmek için zorunludur)</label>
+                            <input type="password" name="mevcutSifre" class="form-control border-warning" placeholder="Güvenliğiniz için mevcut şifrenizi girin" required />
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button class="btn fw-bold py-2" style="background-color: #28a745; color: white;" type="submit">Bilgilerimi Güncelle</button>
+                        </div>
+                    </form>
+
+                    <hr class="mt-5 mb-4" />
+                    
+                    <div class="delete-account-section p-4 rounded" style="background-color: rgba(220, 53, 69, 0.1); border: 1px solid rgba(220, 53, 69, 0.3);">
+                        <h5 class="text-danger mb-3"><i class="fas fa-exclamation-triangle"></i> Hesabı Sil</h5>
+                        <p class="text-secondary mb-4">Hesabınızı sildiğinizde tüm verileriniz kalıcı olarak silinecek ve bu işlem geri alınamayacaktır. Devam etmek isterseniz e-posta adresinize bir doğrulama kodu gönderilecektir.</p>
+                        
+                        <form asp-controller="Profil" asp-action="HesapSilTalep" method="post" onsubmit="return confirm('Hesabınızı silmek istediğinize emin misiniz? Bu işlem e-posta adresinize doğrulama kodu gönderecektir.');">
+                            <button type="submit" class="btn btn-danger fw-bold"><i class="fas fa-trash-alt me-2"></i> Hesabımı Silmek İstiyorum</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Hakkımızda - LogAI";
+}
+
+<style>
+    body {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/images/arkaplann.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+    .glass-panel {
+        background-color: rgba(25, 25, 25, 0.6);
+        backdrop-filter: blur(10px);
+        border: 1px solid #D8CE9A;
+        border-radius: 15px;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        padding: 40px;
+        color: white;
+    }
+
+    .logai-text {
+        color: #D8CE9A !important;
+    }
+</style>
+
+<div class="container pb-5" style="margin-top: 150px;">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 text-center glass-panel">
+            <h1 class="logai-text fw-bold mb-4">@SharedLocalizer["AboutUsTitle"]</h1>
+            <p class="fs-5 mb-4 text-white" style="line-height: 1.8; text-align: justify;">
+                @SharedLocalizer["AboutUsP1"]
+            </p>
+            <p class="fs-5 mb-4 text-white-50" style="line-height: 1.8; text-align: justify;">
+                @SharedLocalizer["AboutUsP2"]
+            </p>
+            <p class="fs-5 mb-4 text-white" style="line-height: 1.8; text-align: justify;">
+                @SharedLocalizer["AboutUsP3"]
+            </p>
+            <p class="fs-5 text-white-50" style="line-height: 1.8; text-align: justify;">
+                @SharedLocalizer["AboutUsP4"]
+            </p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,211 @@
+@model IEnumerable<LogAI.Models.TeklifTalep>
+
+@{
+    ViewData["Title"] = "Gönderilen Talepler";
+}
+
+<style>
+    .logai-text { color: #D8CE9A !important; }
+    .logai-border { border-color: #D8CE9A !important; }
+    .table thead th { color: #D8CE9A !important; border-bottom-width: 2px !important; }
+    .table-bordered { border-color: #D8CE9A !important; }
+    .btn-logai { color: #D8CE9A; border-color: #D8CE9A; }
+    .btn-logai:hover { background-color: #D8CE9A; color: #0b1120; }
+</style>
+
+<div class="container pb-5" style="margin-top: 150px;">
+
+    <div class="d-flex flex-column align-items-start mb-5">
+        <h1 class="logai-text fs-2 fw-semibold mb-2">Gönderilen Talepler</h1>
+        <p class="text-white-50 mb-3" style="font-size: 1.1rem;">
+            Daha kapsamlı bir araştırma için talep gönderin (taleplerinize 2 ila 3 iş günü içinde dönüş yapılır).
+        </p>
+        <a asp-controller="MusteriTalep" asp-action="TalepGonder" class="btn btn-logai fs-6 fw-semibold logai-border" style="border-radius: 8px; padding: 10px 24px; transition: all 0.3s ease;">
+            Talep Gönder
+        </a>
+    </div>
+
+    <div class="d-flex justify-content-end gap-2 mb-3">
+        <button class="btn btn-sm btn-outline-success" onclick="exportExcel()"><i class="fa fa-file-excel"></i> Excel'e Aktar</button>
+        <button class="btn btn-sm btn-outline-danger" onclick="exportPDF()"><i class="fa fa-file-pdf"></i> PDF Oluştur</button>
+    </div>
+
+    <div class="table-responsive">
+        <table id="taleplerTablosu" class="table table-bordered table-dark table-hover logai-border shadow-lg" style="border-radius: 12px; overflow: hidden; background-color: transparent !important; border-width: 1px;">
+            <thead class="text-nowrap" style="background-color: rgba(216, 206, 154, 0.08); border-bottom-width: 0px !important;">
+                <tr class="logai-border">
+                    <th class="logai-text">Çıkış Şehri</th>
+                    <th class="logai-text">Varış Şehri</th>
+                    <th class="logai-text">Ürün Türü</th>
+                    <th class="logai-text">Gönderi Türü</th>
+                    <th class="logai-text">Miktar</th>
+                    <th class="logai-text">Oluşturulma Tarihi</th>
+                    <th class="logai-text text-center">@SharedLocalizer["Status"]</th>
+                    <th class="logai-text text-center">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody class="align-middle text-nowrap">
+                @if (!Model.Any())
+                {
+                    <tr class="logai-border">
+                        <td colspan="8" class="text-center text-white-50 py-4">Henüz gönderilmiş bir talebiniz bulunmamaktadır.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr class="logai-border">
+                            <td class="logai-text">@item.CikisSehri</td>
+                            <td class="logai-text">@item.VarisSehri</td>
+                            <td class="logai-text">@(string.IsNullOrEmpty(item.UrunTuru) ? "-" : item.UrunTuru)</td>
+                            <td class="logai-text">@(string.IsNullOrEmpty(item.GonderiTuru) ? "-" : item.GonderiTuru)</td>
+                            <td class="logai-text">@item.Miktar @(string.IsNullOrEmpty(item.AgirlikBirimi) ? "" : item.AgirlikBirimi)</td>
+                            <td class="logai-text">@item.OlusturulmaTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td class="logai-text text-center">
+                                @if(item.TalepDurumu == "Bekliyor")
+                                {
+                                    <span class="badge bg-warning text-dark px-3 py-2" style="border-radius: 6px;">@SharedLocalizer["StatusWaiting"]</span>
+                                }
+                                else if(item.TalepDurumu == "Onaylandı" || item.TalepDurumu == "Sonuçlandı" || item.TalepDurumu == "[AdminSilindi]")
+                                {
+                                    <span class="badge bg-success px-3 py-2" style="border-radius: 6px;">Sonuçlandı</span>
+                                }
+                                else if(item.TalepDurumu == "Reddedildi")
+                                {
+                                    <span class="badge bg-danger px-3 py-2" style="border-radius: 6px;">@SharedLocalizer["Rejected"]</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary px-3 py-2" style="border-radius: 6px;">@item.TalepDurumu</span>
+                                }
+                            </td>
+                            <td class="text-center text-nowrap">
+                                <div class="d-flex justify-content-center gap-2">
+                                    @if(item.TalepDurumu == "Sonuçlandı" && !string.IsNullOrEmpty(item.AdminCevabi))
+                                    {
+                                        <button type="button" class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#sonucModal-@item.Id">
+                                            Sonucu Gör
+                                        </button>
+                                    }
+                                    <form asp-action="Sil" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Bu talebi silmek istediğinize emin misiniz?');">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" style="transition: all 0.3s ease;">@SharedLocalizer["Delete"]</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model.Where(x => x.TalepDurumu == "Sonuçlandı" && !string.IsNullOrEmpty(x.AdminCevabi)))
+        {
+            <div class="modal fade" id="sonucModal-@item.Id" tabindex="-1" aria-labelledby="sonucModalLabel-@item.Id" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content" style="background-color: var(--card-bg, #1a2234); color: var(--text-color, #e2e8f0); border: 1px solid #D8CE9A; border-radius: 12px;">
+                        <div class="modal-header" style="border-bottom: 1px solid rgba(216, 206, 154, 0.2);">
+                            <h5 class="modal-title logai-text" id="sonucModalLabel-@item.Id">Talep Sonucu (#@item.Id)</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                        </div>
+                        <div class="modal-body p-4 text-wrap text-break" style="max-height: 400px; overflow-y: auto;">
+                            <p class="mb-3" style="white-space: pre-wrap; font-size: 1.05rem; line-height: 1.6;">@item.AdminCevabi</p>
+                            @if (!string.IsNullOrEmpty(item.OnerilenFirmaEmail))
+                            {
+                                <div class="alert alert-info border-0 mb-0" style="background-color: rgba(216, 206, 154, 0.1); color: #D8CE9A;">
+                                    <i class="fa fa-building me-2"></i> Yönetici bu talep için bir firma önerdi. Aşağıdaki butona tıklayarak talebinizi doğrudan önerilen firmaya iletebilirsiniz.
+                                </div>
+                            }
+                        </div>
+                        <div class="modal-footer" style="border-top: 1px solid rgba(216, 206, 154, 0.2);">
+                            @if (!string.IsNullOrEmpty(item.OnerilenFirmaEmail))
+                            {
+                                <button type="button" class="btn btn-success" 
+                                    data-firma="@item.OnerilenFirmaEmail"
+                                    data-cikis="@item.CikisSehri"
+                                    data-varis="@item.VarisSehri"
+                                    data-urun="@item.UrunTuru"
+                                    data-gonderi="@item.GonderiTuru"
+                                    data-birim="@item.AgirlikBirimi"
+                                    data-hacim="@item.Hacim"
+                                    data-miktar="@(item.Miktar ?? 1)"
+                                    data-fiyat="@(item.SistemFiyati ?? 0)"
+                                    onclick="onerilenFirmayaGonder(this)">
+                                    <i class="fa fa-paper-plane"></i> Önerilen Firmaya Talep Gönder
+                                </button>
+                            }
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Kapat</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        function exportExcel() {
+            var table = document.getElementById("taleplerTablosu");
+            var wb = XLSX.utils.table_to_book(table, { sheet: "Talepler" });
+            XLSX.writeFile(wb, "GonderilenTalepler.xlsx");
+        }
+        function exportPDF() {
+            var element = document.getElementById("taleplerTablosu");
+            var opt = {
+                margin:       0.5,
+                filename:     'GonderilenTalepler.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2 },
+                jsPDF:        { unit: 'in', format: 'a4', orientation: 'landscape' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+
+        function onerilenFirmayaGonder(btn) {
+            const data = {
+                FirmaEmail: btn.getAttribute('data-firma'),
+                CikisSehri: btn.getAttribute('data-cikis'),
+                VarisSehri: btn.getAttribute('data-varis'),
+                UrunTuru: btn.getAttribute('data-urun'),
+                GonderiTuru: btn.getAttribute('data-gonderi'),
+                AgirlikBirimi: btn.getAttribute('data-birim'),
+                Hacim: btn.getAttribute('data-hacim'),
+                Miktar: parseFloat(btn.getAttribute('data-miktar').replace(',', '.')),
+                SistemFiyati: parseFloat(btn.getAttribute('data-fiyat').replace(',', '.'))
+            };
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Gönderiliyor...';
+
+            fetch('@Url.Action("TalepOlustur", "TeklifAl")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(resData => {
+                if(resData.success) {
+                    alert(resData.mesaj);
+                    window.location.reload();
+                } else {
+                    alert('Hata: ' + resData.mesaj);
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa fa-paper-plane"></i> Önerilen Firmaya Talep Gönder';
+                }
+            })
+            .catch(err => {
+                alert('Sistemsel bir hata oluştu.');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa fa-paper-plane"></i> Önerilen Firmaya Talep Gönder';
+            });
+        }
+    </script>
+}

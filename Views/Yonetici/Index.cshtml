@@ -1,0 +1,104 @@
+@model IEnumerable<LogAI.Models.Kullanici>
+
+@{
+    ViewData["Title"] = "Yönetici Paneli - Kullanıcılar";
+}
+
+<div class="container mt-5 pt-5 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold" style="color: #D8CE9A;">Yönetici Paneli - Kullanıcı Listesi</h2>
+        <div>
+            <a href="@Url.Action("AdminPerformans", "Yonetici")" class="btn btn-outline-info me-2">Admin Performansları</a>
+            <a href="@Url.Action("AylikCiro", "Yonetici")" class="btn btn-outline-success">Aylık Ciro Raporu</a>
+        </div>
+    </div>
+
+    @if (TempData["Mesaj"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Mesaj"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card shadow-lg border-0 rounded-lg" style="background-color: var(--card-bg); color: var(--text-color);">
+        <div class="card-body p-4">
+            
+            <form method="get" class="row g-3 mb-4">
+                <div class="col-md-5">
+                    <input type="text" name="arama" class="form-control" placeholder="İsim veya Email Ara..." value="@ViewBag.Arama" style="background-color: rgba(255,255,255,0.05); color: var(--text-color); border: 1px solid var(--border-color);" />
+                </div>
+                <div class="col-md-4">
+                    <select name="rolFiltre" class="form-select" style="background-color: rgba(255,255,255,0.05); color: var(--text-color); border: 1px solid var(--border-color);">
+                        @if(string.IsNullOrEmpty(ViewBag.RolFiltre)) { <option value="" selected>Tüm Roller</option> } else { <option value="">Tüm Roller</option> }
+                        @if(ViewBag.RolFiltre == "Musteri") { <option value="Musteri" selected>Müşteri</option> } else { <option value="Musteri">Müşteri</option> }
+                        @if(ViewBag.RolFiltre == "Admin") { <option value="Admin" selected>Admin</option> } else { <option value="Admin">Admin</option> }
+                        @if(ViewBag.RolFiltre == "Firma") { <option value="Firma" selected>Firma</option> } else { <option value="Firma">Firma</option> }
+                        @if(ViewBag.RolFiltre == "Yonetici") { <option value="Yonetici" selected>Yönetici</option> } else { <option value="Yonetici">Yönetici</option> }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary w-100">Filtrele</button>
+                </div>
+            </form>
+
+            <div class="table-responsive">
+                <table class="table table-hover table-borderless align-middle" style="color: var(--text-color);">
+                    <thead style="border-bottom: 1px solid var(--border-color);">
+                        <tr>
+                            <th>ID</th>
+                            <th>Ad Soyad</th>
+                            <th>Email</th>
+                            <th>Telefon</th>
+                            <th>Rol</th>
+                            <th>İşlem (Rol Değiştir)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td class="fw-bold">@item.AdSoyad</td>
+                                <td>@item.Email</td>
+                                <td>@item.Telefon</td>
+                                <td>
+                                    <span class="badge @(item.Rol == "Admin" ? "bg-danger" : item.Rol == "Yonetici" ? "bg-warning text-dark" : item.Rol == "Firma" ? "bg-info text-dark" : "bg-secondary")">
+                                        @item.Rol
+                                    </span>
+                                </td>
+                                <td>
+                                    @if(item.Email != User.Identity.Name)
+                                    {
+                                        <form asp-action="RolGuncelle" method="post" class="d-flex align-items-center">
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <select name="yeniRol" class="form-select form-select-sm me-2" style="background-color: rgba(255,255,255,0.1); color: var(--text-color); border: 1px solid var(--border-color); width: auto;">
+                                                @if(item.Rol == "Musteri") { <option value="Musteri" selected>Müşteri</option> } else { <option value="Musteri">Müşteri</option> }
+                                                @if(item.Rol == "Admin") { <option value="Admin" selected>Admin</option> } else { <option value="Admin">Admin</option> }
+                                                @if(item.Rol == "Firma") { <option value="Firma" selected>Firma</option> } else { <option value="Firma">Firma</option> }
+                                                @if(item.Rol == "Yonetici") { <option value="Yonetici" selected>Yönetici</option> } else { <option value="Yonetici">Yönetici</option> }
+                                            </select>
+                                            <button type="submit" class="btn btn-sm btn-outline-light">Uygula</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">Kendiniz</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                        
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center py-4 text-muted">Kayıt bulunamadı.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            
+        </div>
+    </div>
+</div>

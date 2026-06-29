@@ -1,0 +1,126 @@
+@{
+    ViewData["Title"] = "Giriş Yap - LogAI";
+}
+
+<style>
+    #chat-widget-container,
+    .chat-bubble,
+    [class*="chat-"] {
+        display: none !important;
+    }
+
+    .glass-login-wrapper {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .glass-login-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(15px); 
+        -webkit-backdrop-filter: blur(15px);
+        border-radius: 20px; 
+        border: 1px solid rgba(216, 206, 154, 0.3);
+        padding: 3rem;
+        box-shadow: 0 8px 32px 0 rgba(216, 206, 154, 0.2); 
+        width: 100%;
+        max-width: 450px; 
+    }
+
+        .glass-login-card h2 {
+        color: #D8CE9A;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+    .glass-input {
+        background-color: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        color: #D8CE9A !important;
+        border-radius: 10px;
+    }
+
+        .glass-input:focus {
+            background-color: rgba(255, 255, 255, 0.15) !important;
+            border-color: rgba(255, 255, 255, 0.4) !important;
+            box-shadow: none !important;
+        }
+
+    .form-floating > label {
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    .form-floating > .form-control:focus ~ label,
+    .form-floating > .form-control:not(:placeholder-shown) ~ label {
+        color: #ffffff;
+    }
+
+    .glass-btn {
+        background-color: #D8CE9A;
+        border: none;
+        border-radius: 10px;
+        font-weight: 500;
+        padding: 0.8rem;
+        transition: all 0.3s ease;
+    }
+
+        .glass-btn:hover {
+            background-color: #D8CE9A;
+            transform: translateY(-2px); 
+        }
+
+    .glass-link {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+        .glass-link:hover {
+            color: #D8CE9A;
+        }
+</style>
+
+<div class="container glass-login-wrapper" style="margin-top: 30px;">
+    <div class="glass-login-card text-center">
+        <h4 style=" color: #D8CE9A;">Giriş Yap</h4>
+        <form asp-controller="Admin" asp-action="Giris" method="post" class="w-100">
+
+            @if (ViewBag.Hata != null)
+            {
+                <div class="alert mb-4 text-center" style="background-color: rgba(220, 53, 69, 0.15); border: 1px solid rgba(220, 53, 69, 0.3); color: #ffcccc; border-radius: 10px;">
+                    @ViewBag.Hata
+                </div>
+            }
+
+            @if (TempData["Mesaj"] != null)
+            {
+                <div class="alert mb-4 text-center" style="background-color: rgba(25, 135, 84, 0.15); border: 1px solid rgba(25, 135, 84, 0.3); color: #c3e6cb; border-radius: 10px;">
+                    @TempData["Mesaj"]
+                </div>
+            }
+
+            <div class="form-floating mb-3 text-start">
+                <input type="text" name="email" id="email" class="form-control glass-input" placeholder="E-Mail veya Kullanıcı Adı" required />
+                <label for="email">E-Mail veya Kullanıcı Adınız</label>
+            </div>
+
+            <div class="form-floating mb-4 text-start">
+                <input type="password" name="sifre" id="sifre" class="form-control glass-input" placeholder="Şifre" required />
+                <label for="sifre">Şifreniz</label>
+            </div>
+
+            <div class="text-end mb-3">
+                <a asp-controller="Admin" asp-action="SifremiUnuttum" class="glass-link">Şifremi Unuttum</a>
+            </div>
+
+            <div class="d-grid mb-4">
+                <button type="submit" class="btn glass-btn text-white fs-5 shadow-sm">Giriş Yap</button>
+            </div>
+
+            <p class="mb-0 text-white-50 text-center">
+                Hesabınız yok mu? <a asp-controller="Admin" asp-action="KayitOl" class="glass-link fw-semibold">Hemen Kayıt Olun!</a>
+            </p>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,105 @@
+@{
+    ViewData["Title"] = "İletişim - LogAI";
+}
+
+<style>
+    .glass-panel {
+        background-color: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(216, 206, 154, 0.3);
+        border-radius: 15px;
+        padding: 30px;
+        color: white;
+    }
+
+    .logai-text {
+        color: #D8CE9A !important;
+    }
+
+    .glass-input {
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(216, 206, 154, 0.5);
+        color: white;
+    }
+
+        .glass-input:focus {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #D8CE9A;
+            color: white;
+            box-shadow: none;
+        }
+
+    .btn-logai {
+        background-color: #D8CE9A;
+        color: #0b1120;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+        .btn-logai:hover {
+            background-color: #c4ba8a;
+            transform: scale(1.02);
+        }
+</style>
+
+<div class="container pb-5" style="margin-top: 150px;">
+    <div class="row">
+        <div class="col-md-5 mb-4">
+            <h2 class="logai-text fw-bold mb-4">@SharedLocalizer["ContactTitle"]</h2>
+            <p class="text-white-50 fs-5 mb-4">@SharedLocalizer["ContactDesc"]</p>
+
+            <div class="d-flex align-items-center mb-3">
+                <div class="bg-primary rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 40px; height: 40px;">📍</div>
+                <span class="text-white">Levent, Büyükdere Cd., İstanbul</span>
+            </div>
+            <div class="d-flex align-items-center mb-3">
+                <div class="bg-primary rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 40px; height: 40px;">📞</div>
+                <span class="text-white">+90 850 123 45 67</span>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="bg-primary rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 40px; height: 40px;">✉️</div>
+                <span class="text-white">destek@logai.com</span>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="glass-panel">
+                <form onsubmit="return sendEmail(event)">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label logai-text">Adınız Soyadınız</label>
+                            <input type="text" id="ad" class="form-control glass-input" placeholder="Adınız" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label logai-text">E-Posta Adresiniz</label>
+                            <input type="email" id="email" class="form-control glass-input" placeholder="ornek@mail.com" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label logai-text">Konu</label>
+                        <input type="text" id="konu" class="form-control glass-input" placeholder="Neyle ilgili ulaşmak istiyorsunuz?" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label logai-text">Mesajınız</label>
+                        <textarea id="mesaj" class="form-control glass-input" rows="4" placeholder="Mesajınızı buraya yazın..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-logai w-100 py-2 fs-5">Gönder</button>
+                </form>
+
+                <script>
+                    function sendEmail(event) {
+                        event.preventDefault();
+                        var ad = document.getElementById("ad").value;
+                        var email = document.getElementById("email").value;
+                        var konu = document.getElementById("konu").value;
+                        var mesaj = document.getElementById("mesaj").value;
+                        
+                        var body = "Gönderen: " + ad + " (" + email + ")\n\n" + mesaj;
+                        window.location.href = "mailto:atacengizoztabak04@gmail.com?subject=" + encodeURIComponent(konu) + "&body=" + encodeURIComponent(body);
+                        return false;
+                    }
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
